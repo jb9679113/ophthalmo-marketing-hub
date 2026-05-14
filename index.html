@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>眼科医院增长方案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #081A10;
+    --bg2:       #0D2418;
+    --bg3:       #122E1E;
+    --bg4:       #183828;
+    --border:    rgba(255,255,255,0.07);
+    --border-2:  rgba(255,255,255,0.12);
+    --orange:    #FF5500;
+    --orange-2:  #FF6B1A;
+    --orange-dim: rgba(255,85,0,0.15);
+    --white:     #FFFFFF;
+    --text-muted: rgba(255,255,255,0.55);
+    --text-subtle: rgba(255,255,255,0.35);
+    --teal:      #2DD4BF;
+    --yellow:    #F59E0B;
+    --font: 'Inter', -apple-system, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ─────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 48px;
+    background: rgba(8,26,16,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700; color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo .logo-box {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 900; color: #fff;
+  }
+  .nav-pills {
+    display: flex; gap: 4px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-2);
+    border-radius: 100px;
+    padding: 4px;
+  }
+  .nav-pill {
+    padding: 6px 16px; border-radius: 100px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    color: var(--text-muted);
+    transition: all .2s;
+    border: none; background: none;
+  }
+  .nav-pill.active {
+    background: var(--white);
+    color: #000;
+  }
+  .nav-badge {
+    background: var(--orange);
+    color: #fff;
+    font-size: 11px; font-weight: 700;
+    padding: 5px 16px; border-radius: 100px;
+  }
+
+  /* ── HERO ────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(34,197,94,0.08), transparent),
+      radial-gradient(ellipse 40% 30% at 80% 60%, rgba(255,85,0,0.06), transparent);
+    pointer-events: none;
+  }
+  /* Grid texture */
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--orange-dim);
+    border: 1px solid rgba(255,85,0,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--orange-2);
+    margin-bottom: 32px;
+    position: relative; z-index: 1;
+  }
+  .hero-eyebrow::before { content: '●'; font-size: 8px; }
+
+  .hero h1 {
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    position: relative; z-index: 1;
+    max-width: 900px;
+  }
+  .hero h1 .orange { color: var(--orange); }
+  .hero h1 .block { display: block; }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 540px;
+    margin: 0 auto 48px;
+    position: relative; z-index: 1;
+    line-height: 1.7;
+  }
+
+  /* Core logic pills */
+  .hero-logic {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    justify-content: center;
+    position: relative; z-index: 1;
+    margin-bottom: 64px;
+  }
+  .logic-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg3);
+    border: 1px solid var(--border-2);
+    border-radius: 100px;
+    padding: 10px 20px;
+    font-size: 13px; font-weight: 600;
+  }
+  .logic-pill .lp-icon {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--orange-dim);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+  }
+  .logic-pill .lp-arrow {
+    color: var(--text-subtle); font-size: 14px; margin: 0 4px;
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 8px;
+    color: var(--text-subtle);
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .scroll-bar {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--border-2), transparent);
+  }
+
+  /* ── LAYOUT ──────────────────────────────── */
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 40px; }
+
+  /* ── SECTION ─────────────────────────────── */
+  .section { padding: 96px 0; border-top: 1px solid var(--border); }
+
+  .section-header { margin-bottom: 56px; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+  }
+  .section-tag .tag-num {
+    width: 20px; height: 20px;
+    background: var(--orange);
+    color: #fff; border-radius: 4px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px;
+  }
+  .section-title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .section-title .orange { color: var(--orange); }
+  .section-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 540px;
+    line-height: 1.7;
+  }
+
+  /* ── EXPERT IP CARDS ─────────────────────── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+  .stat-cell {
+    background: var(--bg2);
+    padding: 32px 28px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 40px; font-weight: 900;
+    color: var(--orange);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label { font-size: 13px; font-weight: 600; }
+  .stat-sub { font-size: 11px; color: var(--text-subtle); margin-top: 4px; }
+
+  .ip-cards {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-bottom: 0;
+  }
+  .ip-card {
+    background: var(--bg2);
+    border: 1px solid var(--border-2);
+    border-radius: 16px;
+    padding: 28px 24px;
+    transition: border-color .2s, transform .2s;
+  }
+  .ip-card:hover {
+    border-color: rgba(255,85,0,0.3);
+    transform: translateY(-2px);
+  }
+  .ic-top {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .ic-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--orange-dim);
+    border: 1px solid rgba(255,85,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .ic-tag {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--orange);
+    background: var(--orange-dim);
+    padding: 3px 10px; border-radius: 100px;
+  }
+  .ip-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+  .ip-card p  { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+  .ic-platforms {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px;
+  }
+  .platform-tag {
+    font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 100px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border-2);
+    color: var(--text-muted);
+  }
+
+  /* ── DUAL TRACK ──────────────────────────── */
+  .dual-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .track-card {
+    background: var(--bg2);
+    border: 1px solid var(--border-2);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .track-header {
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .track-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 100px;
+    margin-bottom: 12px;
+  }
+  .senior .track-badge {
+    background: rgba(251,191,36,0.15);
+    border: 1px solid rgba(251,191,36,0.3);
+    color: var(--yellow);
+  }
+  .youth .track-badge {
+    background: var(--orange-dim);
+    border: 1px solid rgba(255,85,0,0.3);
+    color: var(--orange-2);
+  }
+  .track-title {
+    font-size: 20px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: -0.01em;
+  }
+  .track-subtitle { font-size: 12px; color: var(--text-subtle); margin-top: 4px; }
+  .track-body { padding: 8px 0; }
+  .tactic-item {
+    display: flex; gap: 16px;
+    padding: 16px 28px;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .tactic-item:last-child { border-bottom: none; }
+  .tactic-num {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .senior .tactic-num {
+    background: rgba(251,191,36,0.15);
+    border: 1px solid rgba(251,191,36,0.2);
+    color: var(--yellow);
+  }
+  .youth .tactic-num {
+    background: var(--orange-dim);
+    border: 1px solid rgba(255,85,0,0.2);
+    color: var(--orange-2);
+  }
+  .tactic-content h4 {
+    font-size: 13px; font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .tactic-content p {
+    font-size: 12px; color: var(--text-muted); line-height: 1.6;
+  }
+
+  /* ── MODULE GRID (tech section) ──────────── */
+  .module-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .module-card {
+    background: var(--bg2);
+    border: 1px solid var(--border-2);
+    border-radius: 16px;
+    padding: 28px 24px;
+    transition: border-color .2s;
+  }
+  .module-card:hover { border-color: rgba(255,85,0,0.25); }
+  .mc-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--orange-dim);
+    border: 1px solid rgba(255,85,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 18px;
+  }
+  .module-card h3 {
+    font-size: 14px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.02em;
+    margin-bottom: 10px;
+  }
+  .module-card p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+  .mc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .mc-tag {
+    font-size: 10px; font-weight: 600;
+    padding: 3px 10px; border-radius: 100px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-2);
+    color: var(--text-subtle);
+  }
+
+  /* ── DIFF TABLE ──────────────────────────── */
+  .diff-wrap {
+    border: 1px solid var(--border-2);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .diff-table { width: 100%; border-collapse: collapse; }
+  .diff-table thead tr {
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border-2);
+  }
+  .diff-table th {
+    padding: 16px 20px;
+    text-align: left;
+    font-size: 10px; font-weight: 800;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-subtle);
+  }
+  .diff-table th:first-child { color: var(--orange); }
+  .diff-table tbody tr {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    transition: background .15s;
+  }
+  .diff-table tbody tr:last-child { border-bottom: none; }
+  .diff-table tbody tr:hover { background: var(--bg3); }
+  .diff-table td { padding: 18px 20px; font-size: 13px; vertical-align: top; }
+  .diff-table td:first-child {
+    font-size: 11px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--orange); width: 100px;
+  }
+  .diff-table td:nth-child(2) { font-weight: 500; }
+  .diff-table td:nth-child(3) { color: var(--text-muted); font-style: italic; }
+
+  /* ── STEPS ───────────────────────────────── */
+  .steps-list { display: flex; flex-direction: column; gap: 0; }
+  .step-item {
+    display: flex; gap: 24px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-left {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 0;
+    flex-shrink: 0;
+    width: 40px;
+  }
+  .step-circle {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--bg3);
+    border: 2px solid var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800; color: var(--orange);
+    flex-shrink: 0;
+    position: relative; z-index: 1;
+  }
+  .step-line {
+    width: 1px; flex: 1;
+    background: linear-gradient(to bottom, var(--border-2), transparent);
+    margin-top: 8px;
+  }
+  .step-item:last-child .step-line { display: none; }
+  .step-right { padding-top: 8px; }
+  .step-right h4 {
+    font-size: 16px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.01em;
+    margin-bottom: 8px;
+  }
+  .step-right p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ── HIGHLIGHT BOX ───────────────────────── */
+  .highlight-box {
+    background: rgba(255,85,0,0.07);
+    border: 1px solid rgba(255,85,0,0.2);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .hb-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--orange-dim);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+  .highlight-box h4 { font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--orange-2); }
+  .highlight-box p { font-size: 13px; color: var(--text-muted); }
+
+  /* ── CTA / FOOTER ────────────────────────── */
+  .cta-section {
+    padding: 120px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(255,85,0,0.08), transparent);
+  }
+  .cta-section h2 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900; text-transform: uppercase;
+    letter-spacing: -0.02em; line-height: 1.05;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .cta-section h2 .orange { color: var(--orange); }
+  .cta-section p {
+    font-size: 15px; color: var(--text-muted);
+    max-width: 440px; margin: 0 auto 48px;
+    position: relative;
+  }
+  .cta-btns {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    position: relative;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--orange);
+    color: #fff;
+    font-size: 14px; font-weight: 700;
+    padding: 14px 28px; border-radius: 100px;
+    border: none; cursor: pointer;
+    transition: background .2s, transform .2s;
+  }
+  .btn-primary:hover { background: var(--orange-2); transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: var(--white);
+    font-size: 14px; font-weight: 700;
+    padding: 13px 28px; border-radius: 100px;
+    border: 1px solid var(--border-2); cursor: pointer;
+    transition: border-color .2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.3); }
+
+  /* ── FOOTER BAR ──────────────────────────── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg);
+  }
+  footer .foot-left { font-size: 12px; color: var(--text-subtle); }
+  footer .foot-right {
+    display: flex; gap: 8px;
+  }
+  footer .foot-chip {
+    font-size: 11px; font-weight: 600;
+    padding: 5px 14px; border-radius: 100px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  /* ── RESPONSIVE ──────────────────────────── */
+  @media (max-width: 720px) {
+    nav { padding: 14px 20px; }
+    .nav-pills { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .hero h1 { font-size: 42px; }
+    .container { padding: 0 20px; }
+    .stat-row { grid-template-columns: 1fr; }
+    .ip-cards { grid-template-columns: 1fr; }
+    .dual-grid { grid-template-columns: 1fr; }
+    .module-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAV
+══════════════════════════════════════ -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-box">眼</div>
+    眼科医院
+  </a>
+  <div class="nav-pills">
+    <button class="nav-pill active">白内障</button>
+    <button class="nav-pill">近视手术</button>
+    <button class="nav-pill">数字化运营</button>
+  </div>
+  <div class="nav-badge">增长方案 2025</div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-eyebrow">知名专家背书 · 眼科 · 增长策略</div>
+  <h1>
+    <span class="block">打造</span>
+    <span class="block orange">双轮驱动</span>
+    <span class="block">获客引擎</span>
+  </h1>
+  <p class="hero-sub">
+    以"信任背书 + 精准触达 + 私域沉淀"为核心逻辑，白内障与近视手术双轨并进，让专家的知名度真正转化为医院的增长动力
+  </p>
+
+  <div class="hero-logic">
+    <div class="logic-pill">
+      <div class="lp-icon">🏅</div>
+      <span>信任背书</span>
+      <span class="lp-arrow">→</span>
+      <span style="color:var(--text-subtle);font-size:12px;">专家 IP 公信力</span>
+    </div>
+    <div class="logic-pill">
+      <div class="lp-icon">🎯</div>
+      <span>精准触达</span>
+      <span class="lp-arrow">→</span>
+      <span style="color:var(--text-subtle);font-size:12px;">分层渠道 有效线索</span>
+    </div>
+    <div class="logic-pill">
+      <div class="lp-icon">🔄</div>
+      <span>私域沉淀</span>
+      <span class="lp-arrow">→</span>
+      <span style="color:var(--text-subtle);font-size:12px;">CRM 转介绍 复利</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-bar"></div>
+    <span>向下查看方案</span>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- ══════ MODULE 01 · 专家 IP ══════ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-tag">
+        <span class="tag-num">01</span>
+        专家 IP 建设
+      </div>
+      <h2 class="section-title">将个人品牌<br>转化为<span class="orange">获客动力</span></h2>
+      <p class="section-desc">
+        既然医生拥有知名度，核心任务是将其系统化地转为医院的流量资产，而不是停留在个人口碑层面。
+      </p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-cell">
+        <div class="stat-num">≥3</div>
+        <div class="stat-label">平台矩阵</div>
+        <div class="stat-sub">抖音 · 视频号 · 小红书</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">双周</div>
+        <div class="stat-label">内容节奏</div>
+        <div class="stat-sub">高频疑虑科普短视频</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">全场景</div>
+        <div class="stat-label">权威展示</div>
+        <div class="stat-sub">官网 · 大厅 · 宣传册一致性</div>
+      </div>
+    </div>
+
+    <div class="ip-cards">
+      <div class="ip-card">
+        <div class="ic-top">
+          <div class="ic-icon">🎬</div>
+          <span class="ic-tag">内容策略</span>
+        </div>
+        <h3>短视频科普矩阵</h3>
+        <p>围绕"手术疼不疼""人工晶体怎么选""术后会不会反弹"等高频焦虑点，以专家视角进行专业解答。内容不做硬广，做信任积累——让潜在患者在决定之前就已经信任这位医生。</p>
+        <div class="ic-platforms">
+          <span class="platform-tag">抖音</span>
+          <span class="platform-tag">视频号</span>
+          <span class="platform-tag">小红书</span>
+        </div>
+      </div>
+      <div class="ip-card">
+        <div class="ic-top">
+          <div class="ic-icon">🏆</div>
+          <span class="ic-tag">权威背书</span>
+        </div>
+        <h3>全触点权威展示</h3>
+        <p>医院大厅、官网、宣传册统一呈现专家手术量、科研成果与行业地位。对于眼科医院，"专家亲自主刀"是不可复制的核心差异点。所有触点必须说一致的话。</p>
+        <div class="ic-platforms">
+          <span class="platform-tag">线下环境</span>
+          <span class="platform-tag">官网</span>
+          <span class="platform-tag">宣传材料</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ MODULE 02 · 双轮驱动 ══════ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-tag">
+        <span class="tag-num">02</span>
+        双轨获客策略
+      </div>
+      <h2 class="section-title">两个市场<br><span class="orange">两套打法</span></h2>
+      <p class="section-desc">
+        白内障与近视手术受众的信息渠道、决策逻辑完全不同。不能用同一套话术覆盖两类人群——必须分别设计，分别执行。
+      </p>
+    </div>
+
+    <div class="dual-grid">
+      <!-- 老年市场 -->
+      <div class="track-card senior">
+        <div class="track-header">
+          <div class="track-badge">👴 老年市场</div>
+          <div class="track-title">白内障业务</div>
+          <div class="track-subtitle">口碑 + 地推 + 子女影响力</div>
+        </div>
+        <div class="track-body">
+          <div class="tactic-item">
+            <div class="tactic-num">1</div>
+            <div class="tactic-content">
+              <h4>社区义诊巡检</h4>
+              <p>联合居委会、养老院、老年大学开展免费视力筛查。现场发放"眼健康档案"和"复检邀请函"，不直接推销手术，建立信任再引流。</p>
+            </div>
+          </div>
+          <div class="tactic-item">
+            <div class="tactic-num">2</div>
+            <div class="tactic-content">
+              <h4>光明直通车</h4>
+              <p>提供社区 → 医院免费接送，降低老年人就医门槛，同时以服务体验强化眼科医院的差异感知。</p>
+            </div>
+          </div>
+          <div class="tactic-item">
+            <div class="tactic-num">3</div>
+            <div class="tactic-content">
+              <h4>异业转诊合作</h4>
+              <p>与药店、理疗店合作设置咨询点或转诊奖励，精准覆盖老年人的高频消费场景。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 年轻市场 -->
+      <div class="track-card youth">
+        <div class="track-header">
+          <div class="track-badge">👁️ 年轻市场</div>
+          <div class="track-title">近视手术业务</div>
+          <div class="track-subtitle">搜索 + 社交 + 圈层渗透</div>
+        </div>
+        <div class="track-body">
+          <div class="tactic-item">
+            <div class="tactic-num">1</div>
+            <div class="tactic-content">
+              <h4>小红书摘镜日记</h4>
+              <p>激励术后患者分享真实体验，展示医院环境与视力恢复过程；同步维护美团/大众点评的星级和好评率。</p>
+            </div>
+          </div>
+          <div class="tactic-item">
+            <div class="tactic-num">2</div>
+            <div class="tactic-content">
+              <h4>考编 · 征兵 · 高考圈层</h4>
+              <p>在征兵季、公考季、高考后精准投放，联合培训机构推出针对性"摘镜优惠包"。</p>
+            </div>
+          </div>
+          <div class="tactic-item">
+            <div class="tactic-num">3</div>
+            <div class="tactic-content">
+              <h4>运动圈层渗透</h4>
+              <p>赞助羽毛球馆、篮球俱乐部、健身房小型赛事，提供会员专属折扣，触达"嫌眼镜麻烦"的运动人群。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ MODULE 03 · 数字化运营 ══════ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-tag">
+        <span class="tag-num">03</span>
+        技术赋能
+      </div>
+      <h2 class="section-title">精细化运营<br><span class="orange">胜过公立医院</span>的关键</h2>
+      <p class="section-desc">
+        眼科医院的核心优势在于服务响应速度和患者关系深度。数字化工具可以将这两者系统性放大，形成公立医院无法复制的运营壁垒。
+      </p>
+    </div>
+
+    <div class="module-grid">
+      <div class="module-card">
+        <div class="mc-icon">🤖</div>
+        <h3>AI 智能客服</h3>
+        <p>官网或小程序接入智能问答，24 小时响应价格、术前注意事项等高频问题，第一时间获取潜在客户联系方式，避免线索在夜间流失。</p>
+        <div class="mc-tags">
+          <span class="mc-tag">官网</span>
+          <span class="mc-tag">小程序</span>
+          <span class="mc-tag">微信</span>
+        </div>
+      </div>
+      <div class="module-card">
+        <div class="mc-icon">💬</div>
+        <h3>私域 CRM 运营</h3>
+        <p>眼科复购周期长，但转介绍价值高。通过私域群定期推送护眼知识、复查提醒，持续维系患者关系，激活持续的口碑传播。</p>
+        <div class="mc-tags">
+          <span class="mc-tag">企微</span>
+          <span class="mc-tag">社群</span>
+          <span class="mc-tag">公众号</span>
+        </div>
+      </div>
+      <div class="module-card">
+        <div class="mc-icon">🎁</div>
+        <h3>老带新激励体系</h3>
+        <p>建立结构化转介绍机制——白内障患者的邻居、近视患者的朋友，是最高转化率的人群。让每位满意患者自动成为渠道。</p>
+        <div class="mc-tags">
+          <span class="mc-tag">双向激励</span>
+          <span class="mc-tag">闭环追踪</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ MODULE 04 · 差异化定位 ══════ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-tag">
+        <span class="tag-num">04</span>
+        差异化定位
+      </div>
+      <h2 class="section-title">不打价格战<br>打<span class="orange">"服务差"</span></h2>
+      <p class="section-desc">
+        知名专家的私人医院不应与公立医院竞争价格，而是将服务体验与深度诊疗定位为核心溢价点。
+      </p>
+    </div>
+
+    <div class="diff-wrap">
+      <table class="diff-table">
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th>眼科医院优势</th>
+            <th>对应话术 / 策略</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>预约制</td>
+            <td>无需排队，专家亲自接诊，诊疗时间充足</td>
+            <td>「告别三分钟门诊，专家深度面诊 30 分钟」</td>
+          </tr>
+          <tr>
+            <td>定制化</td>
+            <td>根据用眼习惯与需求，量身定制手术方案</td>
+            <td>「不仅仅是看得见，更是看得好——视觉质量才是标准」</td>
+          </tr>
+          <tr>
+            <td>环境</td>
+            <td>酒店式就医环境，隐私性强，全程专属护士陪同</td>
+            <td>「五星级就医体验，从挂号到术后康复全程无忧」</td>
+          </tr>
+          <tr>
+            <td>响应</td>
+            <td>术后 24 小时随访，问题实时响应</td>
+            <td>「手术完成不是终点，我们的服务才刚开始」</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════ MODULE 05 · 启动路径 ══════ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-tag">
+        <span class="tag-num">05</span>
+        启动路径
+      </div>
+      <h2 class="section-title">从存量到增量<br><span class="orange">分阶段推进</span></h2>
+      <p class="section-desc">
+        建议优先激活手边资源，跑通"筛查 → 复诊 → 手术"闭环后再规模化投放，避免在流程未完善时浪费获客预算。
+      </p>
+    </div>
+
+    <div class="highlight-box">
+      <div class="hb-icon">🔑</div>
+      <div>
+        <h4>启动前核心问题</h4>
+        <p>目前是否已有建立线上引流团队或私域社群？如果两者都没有，第一阶段的重心应放在私域基建，而非渠道投放。</p>
+      </div>
+    </div>
+
+    <div class="steps-list">
+      <div class="step-item">
+        <div class="step-left">
+          <div class="step-circle">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-right">
+          <h4>激活存量 · 病历回访</h4>
+          <p>整理专家过去积累的病历库，通过电话或微信进行关怀回访。这是成本最低、转化最确定的起点，同时也是私域种子用户的来源。</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-left">
+          <div class="step-circle">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-right">
+          <h4>跑通闭环 · 眼健康开放日</h4>
+          <p>在社交圈、校友圈举办一场小型"眼健康开放日"，完整演练从筛查 → 建档 → 预约 → 手术的全流程，找出漏点并优化。</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-left">
+          <div class="step-circle">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-right">
+          <h4>选择一个渠道做深 · 验证 ROI</h4>
+          <p>老年线优先做一个社区试点；年轻线优先做小红书内容或美团评价维护。单渠道验证 ROI 后，再横向复制到其他渠道。</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-left">
+          <div class="step-circle">4</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-right">
+          <h4>建立 CRM · 沉淀可复利的资产</h4>
+          <p>建立患者微信群和转介绍激励机制，将每一位满意患者转化为持续的口碑来源。这一步越早做越好，复利时间越长越值钱。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /container -->
+
+<!-- ══════ CTA FOOTER ══════ -->
+<div class="cta-section">
+  <h2>下一步<br><span class="orange">我们来深入探讨</span></h2>
+  <p>
+    以上策略可根据医院实际资源规模和团队能力调整优先级，欢迎进一步沟通细节
+  </p>
+  <div class="cta-btns">
+    <button class="btn-primary">📊 各渠道预算分配 →</button>
+    <button class="btn-ghost">📅 执行时间表</button>
+    <button class="btn-ghost">📱 私域 CRM 搭建方案</button>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-left">眼科医院增长方案 · 2026</div>
+  <div class="foot-right">
+    <span class="foot-chip">白内障业务</span>
+    <span class="foot-chip">近视手术业务</span>
+    <span class="foot-chip">数字化运营</span>
+  </div>
+</footer>
+
+</body>
+</html>
